@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Publicar no LinkedIn · Time de Tecnologia WC MAC</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f14f01">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#f14f01; --navy:#002368; --ink:#1d2a4d; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { font-family:Fredoka, "Segoe UI", system-ui, sans-serif; background:#fff; color:var(--navy);
+         min-height:100vh; display:flex; flex-direction:column; }
+
+  /* Portada naranja */
+  .hero { position:relative; overflow:hidden; background:var(--orange); color:#fff;
+          padding:26px 24px 64px; }
+  .hero::before, .hero::after { content:""; position:absolute; background:#fff; opacity:.1; }
+  .hero::before { right:-40px; top:-40px; width:170px; height:170px; clip-path:polygon(100% 0, 0 0, 100% 100%); }
+  .hero::after  { right:24px; bottom:22px; width:90px; height:90px; clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+  .logo { height:36px; width:auto; display:block; }
+  .hero h1 { font-family:Oswald, "Arial Narrow", sans-serif; font-weight:700; text-transform:uppercase;
+             font-size:40px; line-height:1.02; letter-spacing:.3px; margin:34px 0 12px; max-width:12ch; }
+  .hero p { font-size:17px; line-height:1.4; margin:0; max-width:30ch; opacity:.92; }
+
+  /* Cuerpo */
+  main { flex:1; width:100%; max-width:480px; margin:-38px auto 0; padding:0 18px 28px; position:relative; }
+  .post { background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,35,104,.14); padding:18px 18px 16px;
+          border-top:4px solid var(--orange); }
+  .who { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .avatar { width:40px; height:40px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center;
+            font-family:Oswald, sans-serif; font-weight:600; font-size:15px; }
+  .who b { display:block; font-weight:600; font-size:15px; }
+  .who small { color:#6b7699; font-size:13px; }
+  .texto { font-size:15px; line-height:1.5; color:var(--ink); white-space:pre-line; margin:0; }
+  .texto .li { color:var(--orange); font-weight:600; }
+  .texto .tags { color:#0a66c2; }
+
+  .pasos { list-style:none; padding:0; margin:22px 4px 0; display:flex; justify-content:space-between; gap:8px; }
+  .pasos li { flex:1; text-align:center; font-size:13px; line-height:1.3; color:#4a5679; }
+  .pasos span { display:block; margin:0 auto 6px; width:30px; height:30px; line-height:30px; border-radius:8px;
+                background:var(--navy); color:#fff; font-family:Oswald, sans-serif; font-weight:600; font-size:15px; }
+
+  .cta { position:sticky; bottom:0; padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+         background:linear-gradient(rgba(255,255,255,0), #fff 30%); }
+  .cta-in { max-width:480px; margin:0 auto; }
+  button { width:100%; border:0; border-radius:14px; background:var(--orange); color:#fff; cursor:pointer;
+           font-family:Oswald, "Arial Narrow", sans-serif; font-weight:600; font-size:22px; letter-spacing:.4px;
+           text-transform:uppercase; padding:19px 16px; box-shadow:0 8px 20px rgba(241,79,1,.35); }
+  button:active { transform:translateY(1px); box-shadow:0 4px 12px rgba(241,79,1,.35); }
+  .ok { display:none; text-align:center; font-size:14px; line-height:1.4; color:#4a5679; margin:10px 4px 0; }
+  .ok.show { display:block; }
+  .alt { display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:500; color:var(--navy); text-decoration:underline; }
+  .alt[hidden] { display:none; }
+  footer { text-align:center; font-size:12px; color:#8a93ad; padding:0 18px 18px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="../logo-wcmac-white.png" alt="WC MAC">
+  <h1>Compartilhe o nosso 2026</h1>
+  <p>Foi um ano e tanto para o time de tecnologia. O texto já está pronto, é só publicar.</p>
+</header>
+
+<main>
+  <article class="post" aria-label="Prévia da publicação">
+    <div class="who">
+      <div class="avatar">Você</div>
+      <div><b>Sua publicação</b><small>Time de Tecnologia · WC MAC</small></div>
+    </div>
+    <p class="texto" id="texto"></p>
+  </article>
+
+  <ol class="pasos">
+    <li><span>1</span>Toque em Publicar</li>
+    <li><span>2</span>Escolha o LinkedIn</li>
+    <li><span>3</span>Revise e publique</li>
+  </ol>
+</main>
+
+<div class="cta"><div class="cta-in">
+  <button id="publicar">Publicar no LinkedIn ›</button>
+  <div class="ok" id="ok">Texto copiado. Se não aparecer no LinkedIn, segure o dedo na caixa de texto e toque em <b>Colar</b>.</div>
+  <a href="#" id="abrir" class="alt" hidden>O LinkedIn não apareceu? Abra e cole o texto</a>
+</div></div>
+<footer>WC MAC · Confiabilidade que transforma, inovação que une fronteiras</footer>
+
+<script>
+const TEXTO = `2026 foi um ano de muito código, muitos testes e muita indústria.
+
+No time de tecnologia da WC MAC, transformamos desafios do chão de fábrica em ferramentas que as equipes usam todos os dias:
+› uma nova versão do Prelix, apoiando a análise de falhas e o acompanhamento das ações até o fechamento
+› agentes de voz conduzindo entrevistas de diagnóstico com as equipes das plantas
+› portais e plataformas digitais para clientes no Brasil e no exterior
+
+Obrigado a cada colega e a cada cliente que confiou no nosso trabalho. Que 2027 venha com ainda mais confiabilidade e inovação!
+
+#WCMAC #TransformaçãoDigital #Prelix #Confiabilidade #Manutenção #Tecnologia #Indústria40`;
+
+const SHARE_URL = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(TEXTO);
+
+// Vista previa: viñetas en naranja y hashtags en azul LinkedIn.
+(function () {
+  const el = document.getElementById('texto');
+  TEXTO.split('\n').forEach((linea, i, arr) => {
+    let nodo;
+    if (linea.startsWith('›')) { nodo = document.createElement('span'); nodo.innerHTML = '<span class="li">›</span>'; nodo.append(linea.slice(1)); }
+    else if (linea.startsWith('#')) { nodo = document.createElement('span'); nodo.className = 'tags'; nodo.textContent = linea; }
+    else { nodo = document.createTextNode(linea); }
+    el.append(nodo);
+    if (i < arr.length - 1) el.append('\n');
+  });
+})();
+
+function copiaVieja() {
+  const t = document.createElement('textarea');
+  t.value = TEXTO; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, TEXTO.length);
+  try { document.execCommand('copy'); } catch (e) {}
+  t.remove();
+}
+// Sin await: algunos navegadores pierden el gesto del usuario si esperamos.
+function copiar() {
+  try {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(TEXTO).catch(copiaVieja);
+    else copiaVieja();
+  } catch (e) { copiaVieja(); }
+  document.getElementById('ok').classList.add('show');
+}
+
+const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function abrirLinkedIn() { setTimeout(() => { location.href = SHARE_URL; }, 150); }
+
+document.getElementById('publicar').addEventListener('click', () => {
+  copiar();
+  if (esIOS && navigator.share) {
+    // iPhone: el link abre el app de LinkedIn sin el texto.
+    // Por el menú de compartir, el app de LinkedIn recibe el texto.
+    navigator.share({ text: TEXTO }).catch(err => {
+      if (err && err.name !== 'AbortError') abrirLinkedIn();
+    });
+  } else {
+    // Android y computadora: este link lleva el texto a LinkedIn.
+    abrirLinkedIn();
+  }
+});
+
+// Respaldo en iPhone: copia el texto y abre LinkedIn para pegarlo.
+if (esIOS) {
+  const alt = document.getElementById('abrir');
+  alt.hidden = false;
+  alt.addEventListener('click', e => { e.preventDefault(); copiar(); abrirLinkedIn(); });
+}
+</script>
+</body>
+</html>
